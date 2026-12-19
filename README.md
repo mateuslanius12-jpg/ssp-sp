@@ -6,6 +6,12 @@ Um único bot que você convida para **vários servidores** (PM, PC, PRF...). Ca
 - 📜 Mandados: pedido (nome, ID, motivo) → aprovar/reprovar → foto do mandado → canal de registro
 - 📈 Upamentos (Corregedoria): cargo atual, cargo desejado e motivo → aprovar/reprovar
 - 🪪 Pedir set: nome, ID, cargo e autorização → aceito = recebe o cargo e o apelido `[SIGLA] NOME | ID`
+- 🏅 Medalhas: pedido (medalha e motivo) → aprovar/reprovar → recebe o cargo da medalha
+- 🚗 CNH: escolhe "Tenho CNH" (informa categoria) ou "Não tenho CNH" → liberação → cargo "CNH ativa" ou "sem CNH"
+- 🕒 Ausências: nome, ID, quantidade de dias e motivo → aprovar/reprovar (mostra a data de retorno)
+- 🎫 Tickets em canal privado, de 2 tipos:
+  - **Polícia:** transferência, denúncia, solicitar afastamento, solicitar inscrição em curso, solicitar desligamento da corporação
+  - **Facção:** solicitar saída da organização, denunciar membro, justificar ausência
 - 🚓 Relatório de patrulha, 🧰 apreensões, 🚔 prisões
 - 🎨 Criador de embeds (`/embed criar` e `/embed editar`)
 - 💤 Anti-sono: o bot visita o próprio link a cada 5 minutos
@@ -64,9 +70,12 @@ O bot visita o próprio link a cada 5 minutos, então o Render não o coloca par
 1. **Arraste o cargo do bot para cima** dos cargos policiais (Configurações do servidor → Cargos). Sem isso ele não consegue dar cargo nem trocar apelido.
 2. `/configurar nome` — nome da corporação.
 3. `/cargo adicionar` — para cada cargo policial, escolha o cargo e a sigla (ex: `SD 2º CLASS`).
-4. `/configurar canal` — um por função (7 no total).
-5. `/configurar aprovador` — quais cargos aprovam mandados, upamentos e sets.
-6. `/painel` — poste cada painel no canal onde os policiais vão clicar.
+   - `/medalha adicionar` — para cada medalha, escolha o cargo da medalha e o nome dela.
+   - `/configurar cnh` — escolha o cargo **CNH ativa** e o cargo **sem CNH**.
+4. `/configurar canal` — um por função (o de registro dos tickets é opcional).
+5. `/configurar aprovador` — quais cargos aprovam mandados, upamentos, sets, medalhas, CNH e ausências. Aqui também você define a **equipe dos tickets** (escolha "Tickets da Polícia" e "Tickets da Facção").
+6. `/painel` — poste cada painel no canal onde os policiais vão clicar (inclui "Tickets da Polícia" e "Tickets da Facção").
+   - Opcional: `/configurar categoria` escolhe em qual categoria do Discord os canais dos tickets são criados.
 7. `/configurar ver` — confira se está tudo certo.
 
 ### Como funciona o mandado
@@ -74,6 +83,17 @@ O bot visita o próprio link a cada 5 minutos, então o Render não o coloca par
 2. O pedido cai no canal de pedidos com **Aprovar / Reprovar**.
 3. Se aprovado, o aprovador usa `/mandado-foto codigo:XXXXXX foto:(imagem)`.
 4. O mandado com a foto vai para o canal de **registro de mandados**.
+
+### Como funcionam medalha, CNH e ausência
+- **Medalha:** o policial digita o nome da medalha (ela precisa estar cadastrada). Aprovada, ele recebe o cargo da medalha.
+- **CNH:** o painel tem dois botões. **Tenho CNH** pede nome, ID e categoria. **Não tenho CNH** pede só nome e ID. Quando o responsável libera, quem disse que tem ganha **CNH ativa** e quem disse que não tem ganha **sem CNH**.
+- **Ausência:** o policial informa os dias (só o número). Quando aprovada, o bot mostra a data de retorno.
+
+### Como funcionam os tickets
+1. A pessoa clica no tipo de ticket e preenche nome, ID e os detalhes.
+2. O bot cria um **canal privado** só para ela e para a equipe do ticket.
+3. Quem abriu, ou a equipe, clica em **Fechar ticket**. O canal é apagado em 5 segundos e, se você configurou o canal de registro, um resumo fica salvo lá.
+4. Cada pessoa só pode ter **1 ticket aberto por tipo** (polícia ou facção).
 
 ---
 
@@ -88,4 +108,8 @@ O bot visita o próprio link a cada 5 minutos, então o Render não o coloca par
 | "Não consegui trocar o apelido" | O bot não muda o apelido do dono do servidor nem de quem tem cargo acima dele. |
 | "Não consegui enviar no canal" | Dê ao bot permissão de ver o canal, enviar mensagens, inserir links e anexar arquivos. |
 | "Falta a variável DISCORD_TOKEN" | Adicione `DISCORD_TOKEN` no Render (Environment). |
+| "Não encontrei essa medalha" | A medalha precisa estar cadastrada com `/medalha adicionar`. O policial digita o nome exato. |
+| "Os cargos de CNH ainda não foram configurados" | Use `/configurar cnh` e escolha os dois cargos. |
+| "A equipe desse ticket ainda não foi configurada" | Use `/configurar aprovador` e escolha "Tickets da Polícia" ou "Tickets da Facção". |
+| "Não consegui criar o canal do ticket" | O bot precisa da permissão **Gerenciar Canais** (e acesso à categoria, se você escolheu uma). |
 | "Não encontrei esse cargo" ao pedir set | O cargo precisa estar cadastrado com `/cargo adicionar`. O policial digita a sigla ou o nome do cargo. |
